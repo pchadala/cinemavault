@@ -1,37 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-
     <title>CineVault</title>
-
     <link rel="stylesheet" href="/style.css">
-
 </head>
-
 <body>
-
 <div class="container">
-
     <h1>CineVault</h1>
-
     <h2>Select a Year</h2>
-
     <div class="year-grid">
-
         <% years.forEach(year => { %>
-
             <a
                 href="/year/<%= year %>"
                 class="year-card"
             >
                 <%= year %>
             </a>
-
         <% }) %>
-
     </div>
-
 </div>
-
 </body>
 </html>

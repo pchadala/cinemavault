@@ -1,7 +1,5 @@
 "use strict";
-
 const mongoose = require("mongoose");
-
 const reviewSchema = new mongoose.Schema({
     movieId: Number,
     movieTitle: String,
@@ -13,5 +11,4 @@ const reviewSchema = new mongoose.Schema({
         default: Date.now
     }
 });
-
 module.exports = mongoose.model("Review", reviewSchema);

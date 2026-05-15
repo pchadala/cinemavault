@@ -1,95 +1,64 @@
 <!DOCTYPE html>
 <html>
 <head>
-
     <title><%= movie.title %></title>
-
     <link rel="stylesheet" href="/style.css">
-
 </head>
-
 <body>
-
 <div class="container">
-
     <h1><%= movie.title %></h1>
-
     <img
         src="https://image.tmdb.org/t/p/w500<%= movie.poster_path %>"
         class="large-poster"
     >
-
     <p>
         <strong>Rating:</strong>
         <%= movie.vote_average %>/10
     </p>
-
     <p>
         <strong>Overview:</strong>
         <%= movie.overview %>
     </p>
-
     <h2>Top Cast</h2>
-
     <ul>
-
         <% cast.forEach(actor => { %>
-
             <li>
                 <%= actor.name %>
             </li>
-
         <% }) %>
-
     </ul>
-
     <h2>Top Reviews</h2>
-
     <% if (apiReviews.length === 0) { %>
-
         <p>No reviews available.</p>
-
     <% } %>
-
     <% apiReviews.forEach(review => { %>
-
         <div class="review-card">
-
             <h3>
                 <%= review.author %>
             </h3>
-
             <p>
                 <%= review.content.substring(0, 400) %>...
             </p>
-
         </div>
-
     <% }) %>
-
     <h2>Add Your Review</h2>
-
     <form action="/review" method="POST">
-
         <input
             type="hidden"
             name="movieId"
             value="<%= movie.id %>"
         >
-
         <input
             type="hidden"
             name="movieTitle"
             value="<%= movie.title %>"
         >
-
         <input
             type="text"
             name="username"
             placeholder="Your name"
             required
         >
-
         <input
             type="number"
             name="rating"
@@ -98,7 +67,6 @@
             placeholder="Rating"
             required
         >
-
         <textarea
             name="comment"
             placeholder="Write review..."
@@ -108,32 +76,21 @@
         <button type="submit">
             Submit Review
         </button>
-
     </form>
-
     <h2>User Reviews</h2>
-
     <% userReviews.forEach(review => { %>
-
         <div class="review-card">
-
             <h3>
                 <%= review.username %>
             </h3>
-
             <p>
                 Rating: <%= review.rating %>/10
             </p>
-
             <p>
                 <%= review.comment %>
             </p>
-
         </div>
-
     <% }) %>
-
 </div>
-
 </body>
 </html>
