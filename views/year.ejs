@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title><%= year %></title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Top Movies of <%= year %></h1>
+
+    <div class="movie-grid">
+
+        <% movies.forEach(movie => { %>
+
+            <div class="movie-card">
+
+                <a href="/movie/<%= movie.id %>">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500<%= movie.poster_path %>"
+                        class="poster"
+                    >
+
+                    <h3>
+                        <%= movie.title %>
+                    </h3>
+
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>
